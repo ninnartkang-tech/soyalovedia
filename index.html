@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DIA LOVE SOYA | สุขสันต์วันเกิดนะใยอ้วนนคนพิเศษของเดีย</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt (Thai), Playfair Display, Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        roseSoft: '#FCE4EC',
+                        blush: '#F8BBD0',
+                        champagne: '#E6C280',
+                        ivory: '#FFFBF7',
+                        berry: '#AD1457',
+                        deepRose: '#880E4F',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Base & Background --- */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 20%, #fff0f5 0%, #fce4ec 40%, #f8d7e3 75%, #fff5eb 100%);
+            font-family: 'Prompt', sans-serif;
+            color: #5c2a3e;
+            user-select: none;
+        }
+
+        /* Ambient Glowing Blobs */
+        .ambient-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            z-index: 0;
+            opacity: 0.55;
+            pointer-events: none;
+            animation: floatBlob 14s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 320px; height: 320px; background: #ffb6c1; top: -60px; left: -60px; }
+        .blob-2 { width: 380px; height: 380px; background: #ffe4b5; bottom: -80px; right: -80px; animation-delay: -5s; }
+        .blob-3 { width: 250px; height: 250px; background: #f48fb1; top: 45%; left: 50%; transform: translate(-50%, -50%); opacity: 0.25; animation-delay: -9s; }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -25px) scale(1.1); }
+        }
+
+        /* Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        /* --- Glassmorphism Card --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 50px rgba(173, 20, 87, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        /* --- Stage Transitions --- */
+        .stage {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.94) translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stage.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+        }
+
+        .stage.exit {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.04) translateY(-20px);
+        }
+
+        /* --- Stage 1: 3D-like Glossy Heart Model --- */
+        .heart-btn-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            outline: none;
+        }
+        .heart-btn-wrapper:hover {
+            transform: scale(1.08);
+        }
+        .heart-btn-wrapper:active {
+            transform: scale(0.92);
+        }
+
+        .heart-3d-container {
+            width: 148px;
+            height: 148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: heartPulse 2.2s ease-in-out infinite;
+        }
+
+        .heart-glow-ring {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.45) 0%, rgba(244, 114, 182, 0) 70%);
+            animation: glowPulse 2.2s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.09); }
+            30% { transform: scale(1.02); }
+            45% { transform: scale(1.12); }
+            65% { transform: scale(1); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.6; transform: scale(0.95); }
+            45% { opacity: 1; transform: scale(1.22); }
+        }
+
+        /* --- Shimmer Gold Text --- */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #b8860b 0%, #f3d285 28%, #d4af37 50%, #f9e29c 72%, #b8860b 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* --- Stage 2: 3D Envelope --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 190px;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .envelope-wrapper:hover:not(.opened) {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #fff5f7, #fce4ec);
+            border-radius: 16px;
+            box-shadow: 0 22px 45px rgba(173, 20, 87, 0.18), 0 4px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            overflow: visible;
+        }
+
+        .envelope-letter {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 12px;
+            height: 156px;
+            background: #fffdfb;
+            border-radius: 12px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #f5e1e8;
+            z-index: 2;
+            transition: transform 0.9s cubic-bezier(0.34, 1.36, 0.64, 1) 0.25s, box-shadow 0.6s ease;
+        }
+
+        .envelope-front-left,
+        .envelope-front-right,
+        .envelope-front-bottom {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .envelope-front-left {
+            clip-path: polygon(0 0, 50% 52%, 0 100%);
+            background: linear-gradient(135deg, #fbd2df 0%, #f8bbd0 100%);
+        }
+
+        .envelope-front-right {
+            clip-path: polygon(100% 0, 50% 52%, 100% 100%);
+            background: linear-gradient(225deg, #fbd2df 0%, #f4a4c0 100%);
+        }
+
+        .envelope-front-bottom {
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            background: linear-gradient(0deg, #f48fb1 0%, #f8bbd0 100%);
+            filter: drop-shadow(0 -2px 4px rgba(173, 20, 87, 0.08));
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 112px;
+            background: linear-gradient(180deg, #f6a5c0 0%, #f9c4d6 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.3s;
+            z-index: 4;
+            filter: drop-shadow(0 4px 6px rgba(173, 20, 87, 0.12));
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 86px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #f3d285, #d4af37 60%, #a67c00 100%);
+            box-shadow: 0 4px 12px rgba(166, 124, 0, 0.4), inset 0 2px 3px rgba(255,255,255,0.6);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.35s ease, transform 0.4s ease;
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.4);
+            pointer-events: none;
+        }
+        .envelope-wrapper.opened .envelope-letter {
+            transform: translateY(-96px) scale(1.03);
+            box-shadow: 0 18px 36px rgba(173, 20, 87, 0.18);
+            z-index: 6;
+        }
+
+        /* --- Stage 3: Memory Card Stack --- */
+        .memory-stack {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 360px;
+            perspective: 1200px;
+        }
+
+        .memory-card {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 2rem 1.65rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, box-shadow 0.4s ease;
+            transform-origin: center bottom;
+            will-change: transform, opacity;
+        }
+
+        .memory-card.card-active {
+            transform: translateY(0) scale(1) rotate(0deg);
+            opacity: 1;
+            z-index: 30;
+        }
+        .memory-card.card-next-1 {
+            transform: translateY(16px) scale(0.94) rotate(2.5deg);
+            opacity: 0.78;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .memory-card.card-next-2 {
+            transform: translateY(30px) scale(0.88) rotate(-2deg);
+            opacity: 0.48;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .memory-card.card-hidden {
+            transform: translateY(42px) scale(0.82);
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .memory-card.card-done {
+            transform: translateX(-120%) rotate(-14deg) scale(0.9);
+            opacity: 0;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* --- Stage 4: Birthday Cake & Candles --- */
+        .cake-stage-box {
+            position: relative;
+            width: 260px;
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .cake-plate {
+            position: absolute;
+            bottom: 0;
+            width: 250px;
+            height: 22px;
+            background: linear-gradient(180deg, #ffffff 0%, #f3e5ec 100%);
+            border-radius: 50%;
+            box-shadow: 0 12px 26px rgba(136, 14, 79, 0.16), inset 0 2px 4px #ffffff;
+        }
+
+        .cake-layer-bottom {
+            position: absolute;
+            bottom: 10px;
+            width: 206px;
+            height: 76px;
+            background: linear-gradient(180deg, #f8bbd0 0%, #f48fb1 100%);
+            border-radius: 18px 18px 26px 26px;
+            box-shadow: inset -12px 0 20px rgba(173, 20, 87, 0.12), inset 10px 0 16px rgba(255, 255, 255, 0.4);
+            overflow: hidden;
+        }
+
+        .cake-layer-top {
+            position: absolute;
+            bottom: 78px;
+            width: 158px;
+            height: 58px;
+            background: linear-gradient(180deg, #fff5f7 0%, #fce4ec 100%);
+            border-radius: 16px 16px 20px 20px;
+            box-shadow: inset -10px 0 16px rgba(244, 143, 177, 0.2), inset 8px 0 12px rgba(255, 255, 255, 0.8), 0 4px 10px rgba(173, 20, 87, 0.08);
+            z-index: 2;
+        }
+
+        .cake-icing-top {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            height: 22px;
+            background: linear-gradient(180deg, #ffffff 0%, #ffe6ee 100%);
+            border-radius: 18px 18px 10px 10px;
+            box-shadow: 0 3px 6px rgba(244, 143, 177, 0.22);
+        }
+
+        .icing-drip {
+            position: absolute;
+            top: 14px;
+            background: #ffe6ee;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .cake-candles {
+            position: absolute;
+            bottom: 132px;
+            display: flex;
+            gap: 24px;
+            z-index: 3;
+        }
+
+        .candle {
+            position: relative;
+            width: 12px;
+            height: 46px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #fff8e1,
+                #fff8e1 6px,
+                #e6c280 6px,
+                #e6c280 12px
+            );
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .candle-wick {
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2.5px;
+            height: 8px;
+            background: #4a3b3c;
+            border-radius: 2px;
+        }
+
+        .candle-flame {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(ellipse at 50% 75%, #fffde7 0%, #ffeb3b 35%, #ff9800 75%, #f44336 100%);
+            border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+            box-shadow: 0 0 16px #ffb300, 0 0 32px rgba(255, 193, 7, 0.65);
+            transform-origin: center bottom;
+            animation: flicker 0.18s infinite alternate ease-in-out;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.2) translateY(-10px);
+            animation: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1, 1) rotate(-3deg); }
+            100% { transform: translateX(-50%) scale(0.94, 1.08) rotate(3deg); }
+        }
+
+        .smoke-puff {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(200, 190, 195, 0.65);
+            filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke-puff.animate {
+            animation: riseSmoke 1.4s ease-out forwards;
+        }
+
+        @keyframes riseSmoke {
+            0% { opacity: 0.7; transform: translate(-50%, 0) scale(0.8); }
+            100% { opacity: 0; transform: translate(-35%, -55px) scale(2.8); }
+        }
+
+        /* --- Button Styles --- */
+        .romantic-btn {
+            background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(194, 24, 91, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .romantic-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 28px rgba(194, 24, 91, 0.35);
+        }
+        .romantic-btn:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        .soft-btn {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(244, 143, 177, 0.6);
+            color: #880e4f;
+            box-shadow: 0 6px 16px rgba(173, 20, 87, 0.08);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+        }
+        .soft-btn:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-1px) scale(1.02);
+        }
+        .soft-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* --- Gentle Floating Animation --- */
+        .float-slow {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center">
+
+    <!-- Ambient Background Blobs -->
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    <!-- Confetti Burst Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Bar: Progress Dots & Sound Toggle -->
+    <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-5 py-4 sm:px-8">
+        <div class="text-xs sm:text-sm tracking-[0.22em] font-serif font-medium text-berry/80 uppercase">
+            DIA <span class="text-pink-400">♥</span> SOYA
+        </div>
+
+        <!-- Step Indicator -->
+        <div id="step-dots" class="flex items-center gap-2 opacity-0 transition-opacity duration-500">
+            <span class="dot w-2 h-2 rounded-full bg-berry transition-all duration-300"></span>
+            <span class="dot w-2 h-2 rounded-full bg-pink-300/70 transition-all duration-300"></span>
+            <span class="dot w-2 h-2 rounded-full bg-pink-300/70 transition-all duration-300"></span>
+            <span class="dot w-2 h-2 rounded-full bg-pink-300/70 transition-all duration-300"></span>
+            <span class="dot w-2 h-2 rounded-full bg-pink-300/70 transition-all duration-300"></span>
+        </div>
+
+        <!-- Sound Toggle Button -->
+        <button id="sound-toggle" aria-label="เปิด/ปิดเสียง" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-berry hover:scale-105 active:scale-95 transition">
+            <!-- Unmuted Icon (default after interaction) -->
+            <svg id="icon-sound-on" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <!-- Muted Icon -->
+            <svg id="icon-sound-off" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- =========================================================
+         STAGE 1: Landing / Lock Screen (หน้าแรก)
+    ========================================================== -->
+    <section id="stage-1" class="stage active">
+        <div class="glass-card w-full max-w-md rounded-[32px] px-7 py-10 sm:py-12 flex flex-col items-center text-center">
+            <span class="inline-block px-4 py-1 rounded-full text-[11px] sm:text-xs font-medium tracking-widest uppercase bg-white/70 text-berry border border-pink-200/80 mb-5">
+                Special Birthday Journey
+            </span>
+
+            <h1 class="font-script text-5xl sm:text-6xl gold-shimmer leading-tight mb-1 drop-shadow-sm">
+                Dia Love Soya
+            </h1>
+            <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-berry/70 font-serif mb-8">
+                A Little Gift For You
+            </p>
+
+            <!-- Interactive 3D-like Glossy Heart Model -->
+            <button id="start-heart-btn" class="heart-btn-wrapper mb-8" aria-label="แตะหัวใจเพื่อเริ่มต้น">
+                <div class="heart-3d-container">
+                    <div class="heart-glow-ring"></div>
+                    <svg viewBox="0 0 200 180" class="w-36 h-36 drop-shadow-[0_18px_28px_rgba(194,24,91,0.38)]">
+                        <defs>
+                            <radialGradient id="heartGrad" cx="35%" cy="28%" r="72%">
+                                <stop offset="0%" stop-color="#ff8fb1" />
+                                <stop offset="35%" stop-color="#ec407a" />
+                                <stop offset="78%" stop-color="#c2185b" />
+                                <stop offset="100%" stop-color="#880e4f" />
+                            </radialGradient>
+                            <linearGradient id="glossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+                                <stop offset="55%" stop-color="#ffffff" stop-opacity="0.12" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M100,168 C100,168 18,118 18,62 C18,30 43,10 70,10 C86,10 95,20 100,30 C105,20 114,10 130,10 C157,10 182,30 182,62 C182,118 100,168 100,168 Z" fill="url(#heartGrad)" />
+                        <!-- Glossy Highlight -->
+                        <ellipse cx="64" cy="46" rx="22" ry="12" transform="rotate(-28 64 46)" fill="url(#glossGrad)" />
+                        <circle cx="48" cy="64" r="5" fill="#ffffff" fill-opacity="0.45" />
+                    </svg>
+                </div>
+            </button>
+
+            <p class="text-sm sm:text-base text-berry/90 font-medium animate-pulse">
+                แตะหัวใจเพื่อเริ่มต้นการเดินทางของเรา
+            </p>
+            <p class="text-xs text-rose-900/50 mt-1">
+                (วันนี้มีเรื่องพิเศษอยากให้เธอเปิดดูนะ)
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: Interactive Envelope Stage (ฉากเปิดซองจดหมาย)
+    ========================================================== -->
+    <section id="stage-2" class="stage">
+        <div class="w-full max-w-md flex flex-col items-center text-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-berry/70 font-serif mb-2">Step 1 • Secret Letter</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-deepRose mb-2">
+                มีจดหมายพิเศษถึง <span class="font-serif italic text-berry">Soya</span>
+            </h2>
+            <p id="envelope-hint" class="text-sm text-rose-900/70 mb-14 transition-opacity duration-300">
+                ลองแตะที่ซองจดหมายเพื่อเปิดดูสิ...
+            </p>
+
+            <!-- 3D Envelope -->
+            <div id="envelope-wrapper" class="envelope-wrapper mb-10">
+                <div class="envelope-body">
+                    <!-- Letter Inside -->
+                    <div class="envelope-letter">
+                        <span class="text-pink-400 text-lg mb-1">💌</span>
+                        <h3 class="text-sm font-semibold text-deepRose mb-1.5">ถึง ชาโย๊ะใยอ้วนน ที่รัก</h3>
+                        <p class="text-xs sm:text-[13px] text-rose-900/80 leading-relaxed">
+                            ขอบคุณที่เป็นคนพิเศษที่สุดของเดียนะ<br>
+                            ทุกวันที่เดียมีชาโย๊ะอยู่ข้างๆ คือวันที่โลกสดใสที่สุดของเดียเลย
+                        </p>
+                    </div>
+                    <!-- Envelope Flaps -->
+                    <div class="envelope-front-left"></div>
+                    <div class="envelope-front-right"></div>
+                    <div class="envelope-front-bottom"></div>
+                    <div class="envelope-flap"></div>
+                    <!-- Gold Wax Seal -->
+                    <div class="wax-seal">
+                        <svg class="w-5 h-5 text-white drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button (appears after envelope opens) -->
+            <button id="to-stage-3-btn" class="romantic-btn px-8 py-3 rounded-full text-sm font-medium opacity-0 pointer-events-none translate-y-3 transition-all duration-500">
+                ไปดูความรู้สึกดีๆ ต่อเลย →
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: Memory & Love Reasons Cards (การ์ดเหตุผลที่รัก)
+    ========================================================== -->
+    <section id="stage-3" class="stage">
+        <div class="w-full max-w-md flex flex-col items-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-berry/70 font-serif mb-1">Step 2 • Little Reasons</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-deepRose mb-2 text-center">
+                เหตุผลที่เดียรรักชาโย๊ะ
+            </h2>
+
+            <!-- Progress Bar -->
+            <div class="w-48 h-1.5 bg-white/60 rounded-full overflow-hidden mb-6 border border-white/80">
+                <div id="memory-progress-bar" class="h-full bg-gradient-to-r from-pink-400 to-berry rounded-full transition-all duration-500" style="width: 25%;"></div>
+            </div>
+
+            <!-- Card Stack -->
+            <!-- Card Stack -->
+            <div id="memory-stack" class="memory-stack mb-6">
+                <!-- Card 1 -->
+                <div class="memory-card glass-card card-active" data-index="0">
+                    <div class="text-xs font-medium tracking-widest text-pink-500 uppercase">01 / 04</div>
+                    <div class="w-28 h-28 rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100 to-pink-200 flex items-center justify-center shadow-inner my-2 border-2 border-white/80">
+                        <img src="p1.webp" alt="รูปชาโย๊ะ 1" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-deepRose mb-2">รอยยิ้มกับคำพูดของชาโย๊ะ</h3>
+                        <p class="text-sm text-rose-900/80 leading-relaxed">
+                            แค่เห็นรอยยิ้มของชาโย๊ะในทุกๆ วัน ก็ทำให้วันที่เหนื่อยล้าของเดียหายเป็นปลิดทิ้งเลยนะ love love
+                        </p>
+                    </div>
+                    <div class="text-xs text-berry/70 font-medium">แตะที่การ์ดเพื่อดูใบถัดไป ✨</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="memory-card glass-card card-next-1" data-index="1">
+                    <div class="text-xs font-medium tracking-widest text-pink-500 uppercase">02 / 04</div>
+                    <div class="w-28 h-28 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50 to-pink-100 flex items-center justify-center shadow-inner my-2 border-2 border-white/80">
+                        <img src="p2.png" alt="รูปชาโย๊ะ 2" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-deepRose mb-2">ทุกช่วงเวลาที่อยู่ด้วยกัน</h3>
+                        <p class="text-sm text-rose-900/80 leading-relaxed">
+                            ไม่ว่าจะเป็นเรื่องเล็กหรือเรื่องใหญ่ แค่ได้อยู่ทุกเวลาด้วยกันก็กลายเป็นความทรงจำที่แสนพิเศษของเดียแล้วน่ะค้าบที่รัก
+                        </p>
+                    </div>
+                    <div class="text-xs text-berry/70 font-medium">แตะที่การ์ดเพื่อดูใบถัดไป ✨</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="memory-card glass-card card-next-2" data-index="2">
+                    <div class="text-xs font-medium tracking-widest text-pink-500 uppercase">03 / 04</div>
+                    <div class="w-28 h-28 rounded-2xl overflow-hidden bg-gradient-to-br from-pink-100 to-rose-200 flex items-center justify-center shadow-inner my-2 border-2 border-white/80">
+                        <img src="p3.jpg" alt="รูปชาโย๊ะ 3" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-deepRose mb-2">ขอบคุณที่เข้ามาเป็นความสุขให้เดียน่ะ</h3>
+                        <p class="text-sm text-rose-900/80 leading-relaxed">
+                            ขอบคุณที่คอยรับฟัง เข้าใจ และดูแลกันเสมอมานะค้าบ การมีชาโย๊ะในชีวิตคือโชคดีที่สุดของเดียเลย
+                        </p>
+                    </div>
+                    <div class="text-xs text-berry/70 font-medium">แตะที่การ์ดเพื่อดูใบถัดไป ✨</div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="memory-card glass-card card-hidden" data-index="3">
+                    <div class="text-xs font-medium tracking-widest text-pink-500 uppercase">04 / 04</div>
+                    <div class="w-28 h-28 rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100 to-amber-100 flex items-center justify-center shadow-inner my-2 border-2 border-white/80">
+                        <img src="p4.jpg" alt="รูปชาโย๊ะ 4" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-deepRose mb-2">และต่อจากนี้ไป...</h3>
+                        <p class="text-sm text-rose-900/80 leading-relaxed">
+                            อยากจับมือชาโย๊ะเดินไปด้วยกันในทุกๆ ปีเลยนะ พร้อมไปเป่าเค้กวันเกิดหรือยัง?
+                        </p>
+                    </div>
+                    <div class="text-xs text-berry font-semibold">แตะเพื่อไปเป่าเค้กวันเกิด 🎂</div>
+                </div>
+            </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4: Interactive Birthday Cake (ฉากเป่าเทียนวันเกิด)
+    ========================================================== -->
+    <section id="stage-4" class="stage">
+        <div class="glass-card w-full max-w-md rounded-[32px] px-7 py-10 flex flex-col items-center text-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-berry/70 font-serif mb-1">Step 3 • Make A Wish</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-deepRose mb-2">
+                อธิษฐานวันเกิดของชาโย๊ะนะ
+            </h2>
+            <p id="cake-hint" class="text-sm text-rose-900/75 mb-6 leading-relaxed">
+                หลับตาอธิษฐานสิ่งดีๆ แล้วแตะที่เทียน<br>เพื่อเป่าเค้กวันเกิดได้เลย 🎂
+            </p>
+
+            <!-- CSS Birthday Cake Model -->
+            <div id="cake-box" class="cake-stage-box mb-7 float-slow" role="button" aria-label="แตะเพื่อเป่าเทียนวันเกิด">
+                <!-- Candles -->
+                <div class="cake-candles">
+                    <div class="candle">
+                        <div class="candle-wick"></div>
+                        <div class="candle-flame"></div>
+                        <div class="smoke-puff"></div>
+                    </div>
+                    <div class="candle" style="height: 54px;">
+                        <div class="candle-wick"></div>
+                        <div class="candle-flame"></div>
+                        <div class="smoke-puff"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="candle-wick"></div>
+                        <div class="candle-flame"></div>
+                        <div class="smoke-puff"></div>
+                    </div>
+                </div>
+
+                <!-- Top Layer -->
+                <div class="cake-layer-top">
+                    <div class="cake-icing-top">
+                        <div class="icing-drip" style="left: 16px; width: 14px; height: 18px;"></div>
+                        <div class="icing-drip" style="left: 48px; width: 16px; height: 24px;"></div>
+                        <div class="icing-drip" style="left: 88px; width: 14px; height: 16px;"></div>
+                        <div class="icing-drip" style="left: 122px; width: 16px; height: 22px;"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Layer -->
+                <div class="cake-layer-bottom">
+                    <div class="flex justify-around items-center h-full px-4 pt-3 opacity-70">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                        <span class="w-2 h-2 rounded-full bg-amber-200"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                        <span class="w-2 h-2 rounded-full bg-amber-200"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                    </div>
+                </div>
+
+                <!-- Plate -->
+                <div class="cake-plate"></div>
+            </div>
+
+            <button id="blow-btn" class="romantic-btn px-7 py-2.5 rounded-full text-sm font-medium">
+                แตะเพื่อเป่าเทียน 🌬️
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 5: Final Birthday Wish Card (หน้าคำอวยพรสุดพิเศษ)
+    ========================================================== -->
+    <section id="stage-5" class="stage">
+        <div class="glass-card w-full max-w-md rounded-[32px] px-7 py-9 sm:py-10 flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/75 border border-amber-200/80 text-xs font-medium text-amber-700 mb-4">
+                <span>🎉</span>
+                <span>Happy Birthday SOYA</span>
+                <span>🎂</span>
+            </div>
+
+            <h1 class="font-script text-5xl sm:text-6xl gold-shimmer leading-tight mb-1">
+                Happy Birthday Soya
+            </h1>
+            <p class="font-serif italic text-sm tracking-[0.18em] text-berry/80 mb-5">
+                DIA LOVE SOYA
+            </p>
+
+            <!-- Heartfelt Thai Birthday Wish -->
+            <div class="bg-white/65 rounded-2xl p-5 border border-white/90 shadow-inner mb-6 text-left sm:text-center">
+                <p class="text-sm sm:text-[15px] text-rose-950/85 leading-relaxed font-normal">
+                    สุขสันต์วันเกิดนะค้าบคนเก่งของเดีย 💕<br><br>
+                    ขอให้ปีนี้ของชาโย๊ะเต็มไปด้วยรอยยิ้ม เสียงหัวเราะ สุขภาพแข็งแรง สมหวังในทุกสิ่งที่ตั้งใจ และพบเจอแต่เรื่องดีๆ คนดีๆ ในทุกวันเลยนะค้าบ ขอให้อยู่กับเดียไปในทุกวันเลยย<br><br>
+                    ขอบคุณที่เกิดมาเป็นความสุขของเดียน่ะะ<br>
+                    เดียจะคอยอยู่ข้างๆ รักและซัพพอร์ตชาโย๊ะแบบนี้ไปเรื่อยๆ เลยนะ รักชาโย๊ะมากที่สุดเลยใยอ้วนน 🤍
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+                <button id="shower-hearts-btn" class="romantic-btn flex-1 min-w-[140px] py-3 px-4 rounded-full text-sm font-medium flex items-center justify-center gap-2">
+                    <span>ส่งหัวใจให้กัน</span>
+                    <span>💖</span>
+                </button>
+                <button id="replay-btn" class="soft-btn flex-1 min-w-[120px] py-3 px-4 rounded-full text-sm font-medium flex items-center justify-center gap-2">
+                    <span>ดูใหม่อีกครั้ง</span>
+                    <span>↻</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ============================================================
+           1. Sound Synthesizer (Web Audio API - Safe & Soft Chimes)
+        ============================================================ */
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            updateSoundIcons();
+        }
+
+        function updateSoundIcons() {
+            const onIcon = document.getElementById('icon-sound-on');
+            const offIcon = document.getElementById('icon-sound-off');
+            if (!audioCtx || isMuted) {
+                onIcon.classList.add('hidden');
+                offIcon.classList.remove('hidden');
+            } else {
+                onIcon.classList.remove('hidden');
+                offIcon.classList.add('hidden');
+            }
+        }
+
+        function playTone(freq, duration = 0.35, volume = 0.08, delay = 0) {
+            if (isMuted || !audioCtx) return;
+            try {
+                const now = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.05);
+            } catch (e) { /* Ignore audio errors */ }
+        }
+
+        function playSparkleChime() {
+            playTone(523.25, 0.35, 0.06, 0);     // C5
+            playTone(659.25, 0.4, 0.06, 0.07);   // E5
+            playTone(783.99, 0.5, 0.06, 0.14);   // G5
+        }
+
+        function playCelebrationChord() {
+            playTone(523.25, 0.7, 0.07, 0);      // C5
+            playTone(659.25, 0.7, 0.06, 0.08);   // E5
+            playTone(783.99, 0.8, 0.06, 0.16);   // G5
+            playTone(1046.5, 1.0, 0.07, 0.24);   // C6
+        }
+
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+            if (!audioCtx) {
+                initAudio();
+                isMuted = false;
+            } else {
+                isMuted = !isMuted;
+            }
+            updateSoundIcons();
+            if (!isMuted) playTone(659.25, 0.2, 0.05);
+        });
+
+        /* ============================================================
+           2. Floating Background Canvas (Hearts, Petals, Sparkles)
+        ============================================================ */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgParticles = [];
+
+        function resizeCanvases() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function createBgParticle(randomY = false) {
+            const types = ['heart', 'sparkle', 'petal'];
+            const type = types[Math.floor(Math.random() * types.length)];
+            return {
+                x: Math.random() * bgCanvas.width,
+                y: randomY ? Math.random() * bgCanvas.height : bgCanvas.height + 20,
+                size: Math.random() * 10 + 5,
+                speedY: Math.random() * 0.65 + 0.25,
+                speedX: (Math.random() - 0.5) * 0.35,
+                opacity: Math.random() * 0.45 + 0.15,
+                type,
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.02,
+                color: ['#f48fb1', '#f8bbd0', '#e6c280', '#ffffff', '#ec407a'][Math.floor(Math.random() * 5)]
+            };
+        }
+
+        function drawHeart(ctx, x, y, size) {
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(x, y + topCurveHeight);
+            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
+            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function initBgParticles() {
+            bgParticles = [];
+            const count = Math.min(42, Math.floor(window.innerWidth / 25));
+            for (let i = 0; i < count; i++) {
+                bgParticles.push(createBgParticle(true));
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            for (let p of bgParticles) {
+                p.y -= p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.01) * 0.2;
+                p.rotation += p.rotSpeed;
+
+                if (p.y < -30) {
+                    Object.assign(p, createBgParticle(false));
+                }
+
+                bgCtx.save();
+                bgCtx.globalAlpha = p.opacity;
+                bgCtx.fillStyle = p.color;
+                bgCtx.translate(p.x, p.y);
+                bgCtx.rotate(p.rotation);
+
+                if (p.type === 'heart') {
+                    drawHeart(bgCtx, 0, -p.size / 2, p.size);
+                } else if (p.type === 'petal') {
+                    bgCtx.beginPath();
+                    bgCtx.ellipse(0, 0, p.size * 0.7, p.size * 0.35, 0, 0, Math.PI * 2);
+                    bgCtx.fill();
+                } else {
+                    bgCtx.beginPath();
+                    bgCtx.arc(0, 0, p.size * 0.28, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+                bgCtx.restore();
+            }
+            requestAnimationFrame(animateBg);
+        }
+
+        /* ============================================================
+           3. Confetti & Heart Burst System
+        ============================================================ */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+
+        function burstConfetti(originX, originY, count = 65, heartsOnly = false) {
+            const colors = ['#ec407a', '#f48fb1', '#e6c280', '#ffd54f', '#ffffff', '#c2185b'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 3;
+                confettiPieces.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4.5,
+                    size: Math.random() * 9 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    gravity: 0.16,
+                    drag: 0.985,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.2,
+                    life: 1,
+                    decay: Math.random() * 0.012 + 0.008,
+                    isHeart: heartsOnly || Math.random() > 0.45
+                });
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confettiPieces.length - 1; i >= 0; i--) {
+                const p = confettiPieces[i];
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                p.life -= p.decay;
+
+                if (p.life <= 0) {
+                    confettiPieces.splice(i, 1);
+                    continue;
+                }
+
+                confettiCtx.save();
+                confettiCtx.globalAlpha = p.life;
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate(p.rotation);
+                if (p.isHeart) {
+                    drawHeart(confettiCtx, 0, -p.size / 2, p.size * 1.2);
+                } else {
+                    confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                }
+                confettiCtx.restore();
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        /* ============================================================
+           4. Stage Navigation & Interactions
+        ============================================================ */
+        let currentStage = 1;
+        const totalStages = 5;
+
+        function goToStage(num) {
+            const prevEl = document.getElementById(`stage-${currentStage}`);
+            const nextEl = document.getElementById(`stage-${num}`);
+            if (prevEl) {
+                prevEl.classList.remove('active');
+                prevEl.classList.add('exit');
+                setTimeout(() => prevEl.classList.remove('exit'), 650);
+            }
+            setTimeout(() => {
+                if (nextEl) nextEl.classList.add('active');
+            }, 120);
+
+            currentStage = num;
+
+            // Update progress dots
+            const dotsContainer = document.getElementById('step-dots');
+            dotsContainer.classList.toggle('opacity-0', num === 1);
+            const dots = dotsContainer.querySelectorAll('.dot');
+            dots.forEach((dot, idx) => {
+                if (idx + 1 === num) {
+                    dot.classList.add('bg-berry', 'w-5');
+                    dot.classList.remove('bg-pink-300/70', 'w-2');
+                } else if (idx + 1 < num) {
+                    dot.classList.add('bg-pink-400', 'w-2');
+                    dot.classList.remove('bg-berry', 'bg-pink-300/70', 'w-5');
+                } else {
+                    dot.classList.add('bg-pink-300/70', 'w-2');
+                    dot.classList.remove('bg-berry', 'bg-pink-400', 'w-5');
+                }
+            });
+        }
+
+        // Stage 1: Heart Button
+        document.getElementById('start-heart-btn').addEventListener('click', (e) => {
+            initAudio();
+            playSparkleChime();
+            const rect = e.currentTarget.getBoundingClientRect();
+            burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 40, true);
+            setTimeout(() => goToStage(2), 260);
+        });
+
+        // Stage 2: Envelope
+        let envelopeOpened = false;
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const toStage3Btn = document.getElementById('to-stage-3-btn');
+        const envelopeHint = document.getElementById('envelope-hint');
+
+        envelopeWrapper.addEventListener('click', () => {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+            playSparkleChime();
+            envelopeWrapper.classList.add('opened');
+            envelopeHint.textContent = 'เย้! อ่านแล้วไปดูหน้าต่อไปกันเลยนะ 💗';
+            const rect = envelopeWrapper.getBoundingClientRect();
+            burstConfetti(rect.left + rect.width / 2, rect.top + 60, 48, true);
+
+            setTimeout(() => {
+                toStage3Btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+            }, 650);
+        });
+
+        toStage3Btn.addEventListener('click', () => {
+            playTone(659.25, 0.25, 0.05);
+            goToStage(3);
+        });
+
+        // Stage 3: Memory Card Stack
+        let activeCardIndex = 0;
+        const memoryCards = Array.from(document.querySelectorAll('.memory-card'));
+        const progressBar = document.getElementById('memory-progress-bar');
+
+        function updateCardStack() {
+            memoryCards.forEach((card, idx) => {
+                card.classList.remove('card-active', 'card-next-1', 'card-next-2', 'card-hidden', 'card-done');
+                const diff = idx - activeCardIndex;
+                if (diff < 0) card.classList.add('card-done');
+                else if (diff === 0) card.classList.add('card-active');
+                else if (diff === 1) card.classList.add('card-next-1');
+                else if (diff === 2) card.classList.add('card-next-2');
+                else card.classList.add('card-hidden');
+            });
+            const progress = ((activeCardIndex + 1) / memoryCards.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        memoryCards.forEach((card) => {
+            card.addEventListener('click', () => {
+                playTone(587.33 + activeCardIndex * 70, 0.28, 0.05);
+                if (activeCardIndex < memoryCards.length - 1) {
+                    activeCardIndex++;
+                    updateCardStack();
+                } else {
+                    goToStage(4);
+                }
+            });
+        });
+
+        // Stage 4: Birthday Cake Candles
+        let candlesBlown = false;
+        const cakeBox = document.getElementById('cake-box');
+        const blowBtn = document.getElementById('blow-btn');
+        const cakeHint = document.getElementById('cake-hint');
+
+        function blowOutCandles() {
+            if (candlesBlown) return;
+            candlesBlown = true;
+            playCelebrationChord();
+
+            const flames = document.querySelectorAll('.candle-flame');
+            const smokes = document.querySelectorAll('.smoke-puff');
+            flames.forEach(f => f.classList.add('blown-out'));
+            smokes.forEach(s => s.classList.add('animate'));
+
+            cakeHint.textContent = 'ขอให้คำอธิษฐานของโซย่าเป็นจริงทุกข้อเลยนะ! ✨';
+            blowBtn.textContent = 'กำลังเปิดคำอวยพร... 💖';
+            blowBtn.disabled = true;
+
+            const rect = cakeBox.getBoundingClientRect();
+            burstConfetti(rect.left + rect.width / 2, rect.top + 40, 95, false);
+
+            setTimeout(() => {
+                goToStage(5);
+                setTimeout(() => {
+                    burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 80, true);
+                }, 350);
+            }, 1350);
+        }
+
+        cakeBox.addEventListener('click', blowOutCandles);
+        blowBtn.addEventListener('click', blowOutCandles);
+
+        // Stage 5: Final Wish Buttons
+        document.getElementById('shower-hearts-btn').addEventListener('click', () => {
+            playSparkleChime();
+            burstConfetti(window.innerWidth * 0.25, window.innerHeight * 0.65, 35, true);
+            burstConfetti(window.innerWidth * 0.75, window.innerHeight * 0.65, 35, true);
+            burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.4, 45, true);
+        });
+
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            playTone(523.25, 0.25, 0.05);
+            // Reset Stage 2
+            envelopeOpened = false;
+            envelopeWrapper.classList.remove('opened');
+            envelopeHint.textContent = 'ลองแตะที่ซองจดหมายเพื่อเปิดดูสิ...';
+            toStage3Btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+
+            // Reset Stage 3
+            activeCardIndex = 0;
+            updateCardStack();
+
+            // Reset Stage 4
+            candlesBlown = false;
+            document.querySelectorAll('.candle-flame').forEach(f => f.classList.remove('blown-out'));
+            document.querySelectorAll('.smoke-puff').forEach(s => {
+                s.classList.remove('animate');
+                void s.offsetWidth; // trigger reflow
+            });
+            cakeHint.innerHTML = 'หลับตาอธิษฐานสิ่งดีๆ แล้วแตะที่เทียน<br>เพื่อเป่าเค้กวันเกิดได้เลย 🎂';
+            blowBtn.textContent = 'แตะเพื่อเป่าเทียน 🌬️';
+            blowBtn.disabled = false;
+
+            goToStage(1);
+        });
+
+        /* ============================================================
+           5. Initialize on Load & Resize
+        ============================================================ */
+        window.addEventListener('resize', () => {
+            resizeCanvases();
+        });
+
+        window.onload = () => {
+            resizeCanvases();
+            initBgParticles();
+            animateBg();
+            animateConfetti();
+            updateCardStack();
+        };
+    </script>
+</body>
+</html>
